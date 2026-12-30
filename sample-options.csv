@@ -1,0 +1,3 @@
+symbol,type,underlying,spot,strike,premium,expiry,volume,bid,ask,iv,multiplier
+ضخود ۱۳۲۶,call,خودرو,3150,3200,115,2027-01-01,125000,108,120,62,1000
+طخود ۱۳۲۶,put,خودرو,3150,3200,160,2027-01-01,98000,150,170,68,1000

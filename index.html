@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>آپشن‌پژوه | آزمایشگاه تحلیل اختیار معامله</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">آپ</div><div><b>آپشن‌پژوه</b><small>آزمایشگاه تحلیل اختیار معامله</small></div></div>
+  <div class="top-actions"><span id="dataStatus" class="status demo">داده نمایشی</span><button id="themeBtn" class="icon-btn" title="تغییر پوسته">◐</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-caption">محیط پژوهش</div>
+  <button class="nav active" data-page="overview">▦ <span>نمای کلی</span></button>
+  <button class="nav" data-page="scanner">⌕ <span>مرکز پایش نمادها</span></button>
+  <button class="nav" data-page="chain">▤ <span>زنجیره اختیارها</span></button>
+  <button class="nav" data-page="contract">◈ <span>کالبدشکافی قرارداد</span></button>
+  <button class="nav" data-page="pair">⇄ <span>آزمایش کال + پوت</span></button>
+  <button class="nav" data-page="expiry">◷ <span>آزمایشگاه سررسید</span></button>
+  <button class="nav" data-page="backtest">▥ <span>اعتبارسنجی و آزمون</span></button>
+  <button class="nav" data-page="data">⇧ <span>مدیریت داده</span></button>
+  <div class="sidebar-note"><b>یادآوری پژوهشی</b><p>خروجی‌ها آموزشی و تحلیلی‌اند؛ توصیه خرید یا فروش نیستند. داده نمونه، قیمت زنده محسوب نمی‌شود.</p></div>
+</aside>
+<main class="main">
+<section class="page active" id="page-overview">
+  <div class="page-head"><div><span class="eyebrow">داشبورد</span><h1>نمای کلی بازار اختیار معامله</h1><p>نمایی سریع از کیفیت داده، سررسیدها و وضعیت قراردادهای بارگذاری‌شده.</p></div><button class="btn primary" data-goto="data">＋ بارگذاری داده</button></div>
+  <div class="notice warning"><b>حالت فعلی: داده آزمایشی</b><span>برای تحلیل بازار واقعی، فایل CSV معتبر وارد کنید. اتصال مستقیم به هسته معاملات در این نسخه فعال نیست.</span></div>
+  <div class="metrics">
+    <article class="metric"><span>تعداد قراردادها</span><strong id="mContracts">—</strong><small>در داده فعلی</small></article>
+    <article class="metric"><span>سررسید امروز</span><strong id="mToday">—</strong><small>بر اساس تاریخ سیستم</small></article>
+    <article class="metric"><span>سررسید یک روز آینده</span><strong id="mTomorrow">—</strong><small>قراردادهای نزدیک سررسید</small></article>
+    <article class="metric"><span>کیفیت داده</span><strong id="mQuality">—</strong><small>بر پایه فیلدهای ضروری</small></article>
+  </div>
+  <div class="grid two">
+    <article class="panel"><div class="panel-head"><h2>نزدیک‌ترین سررسیدها</h2><span class="muted">بر اساس داده واردشده</span></div><div id="expirySummary" class="simple-list"></div></article>
+    <article class="panel"><div class="panel-head"><h2>نمای کیفیت داده</h2><span class="muted">کنترل اولیه</span></div><div id="qualitySummary" class="quality-list"></div></article>
+  </div>
+  <article class="panel"><div class="panel-head"><h2>نمادهای موجود</h2><button class="link-btn" data-goto="scanner">رفتن به مرکز پایش ←</button></div><div class="table-wrap"><table><thead><tr><th>نماد</th><th>نوع</th><th>دارایی پایه</th><th>قیمت اختیار</th><th>روز تا سررسید</th><th>وضعیت داده</th></tr></thead><tbody id="overviewRows"></tbody></table></div></article>
+</section>
+
+<section class="page" id="page-scanner">
+  <div class="page-head"><div><span class="eyebrow">پایش پژوهشی</span><h1>مرکز پایش نمادها</h1><p>فیلتر و مرتب‌سازی قراردادها بر اساس سررسید، نقدشوندگی و کامل‌بودن اطلاعات.</p></div><button class="btn" id="exportScan">خروجی CSV</button></div>
+  <div class="panel filters">
+    <label>فاصله تا سررسید<select id="expiryFilter"><option value="all">همه</option><option value="0">روز سررسید</option><option value="1">یک روز مانده</option><option value="3">حداکثر ۳ روز</option><option value="7">حداکثر ۷ روز</option></select></label>
+    <label>نوع قرارداد<select id="typeFilter"><option value="all">همه</option><option value="call">اختیار خرید (Call)</option><option value="put">اختیار فروش (Put)</option></select></label>
+    <label>کیفیت داده<select id="qualityFilter"><option value="all">همه</option><option value="good">قابل بررسی</option><option value="weak">ناقص / نیازمند بررسی</option></select></label>
+    <label>جست‌وجوی نماد<input id="symbolSearch" placeholder="مثلاً ض... یا ط..."></label>
+  </div>
+  <div class="notice info">این صفحه «سیگنال خرید/فروش» صادر نمی‌کند. برچسب‌ها صرفاً اولویت بررسی پژوهشی را نشان می‌دهند و جایگزین بررسی مستقل نیستند.</div>
+  <article class="panel"><div class="panel-head"><h2>فهرست پایش</h2><span id="scanCount" class="muted"></span></div><div class="table-wrap"><table><thead><tr><th>نماد</th><th>نوع</th><th>دارایی پایه</th><th>قیمت اختیار</th><th>قیمت پایه</th><th>روز تا سررسید</th><th>حجم</th><th>کیفیت</th><th>برچسب پژوهشی</th></tr></thead><tbody id="scanRows"></tbody></table></div></article>
+</section>
+
+<section class="page" id="page-chain">
+  <div class="page-head"><div><span class="eyebrow">ساختار بازار</span><h1>زنجیره اختیارها</h1><p>مقایسه قراردادها بر اساس دارایی پایه، قیمت اعمال و سررسید.</p></div></div>
+  <div class="panel filters"><label>دارایی پایه<input id="underlyingFilter" placeholder="نام دارایی پایه"></label><label>تاریخ سررسید<select id="chainExpiry"><option value="all">همه سررسیدها</option></select></label><label>قیمت اعمال از<input id="strikeMin" type="number" placeholder="حداقل"></label><label>تا<input id="strikeMax" type="number" placeholder="حداکثر"></label></div>
+  <article class="panel"><div class="table-wrap"><table><thead><tr><th>دارایی پایه</th><th>قیمت اعمال</th><th>سررسید</th><th>روز باقی‌مانده</th><th>قرارداد خرید</th><th>قرارداد فروش</th><th>اختلاف قیمت</th></tr></thead><tbody id="chainRows"></tbody></table></div></article>
+</section>
+
+<section class="page" id="page-contract">
+  <div class="page-head"><div><span class="eyebrow">تحلیل قرارداد</span><h1>کالبدشکافی قرارداد</h1><p>تفکیک ارزش ذاتی و زمانی و نمایش حساسیت‌های نظری با مفروضات شفاف.</p></div></div>
+  <div class="panel filters"><label>انتخاب قرارداد<select id="contractSelect"></select></label><label>نرخ بدون ریسک سالانه (%)<input id="riskRate" type="number" value="30" step="0.5"></label><label>نوسان فرضی سالانه (%)<input id="volatility" type="number" value="45" step="1"></label></div>
+  <div id="contractDetails" class="grid two"></div>
+  <div class="notice warning">دلتا، گاما، تتا، وگا و قیمت نظری در این نسخه تخمینی و مبتنی بر مدل ساده بلک–شولز هستند. محدودیت‌های بازار ایران، اندازه قرارداد، تعدیلات، تعطیلات، نرخ سود و نوسان ضمنی واقعی ممکن است نتیجه را تغییر دهند.</div>
+</section>
+
+<section class="page" id="page-pair">
+  <div class="page-head"><div><span class="eyebrow">تحلیل سناریو</span><h1>آزمایش کال + پوت</h1><p>شبیه‌سازی آموزشی ساختار هم‌زمان خرید Call و Put در سناریوهای مختلف قیمت دارایی پایه.</p></div></div>
+  <div class="notice info">این ابزار فقط محاسبه سناریو در سررسید است؛ درباره مناسب‌بودن معامله یا زمان ورود نظر قطعی نمی‌دهد. هزینه کارمزد، لغزش قیمت و محدودیت نقدشوندگی باید جداگانه لحاظ شوند.</div>
+  <div class="panel filters"><label>قیمت دارایی پایه<input id="pairSpot" type="number" value="100000"></label><label>قیمت اعمال Call<input id="callStrike" type="number" value="100000"></label><label>قیمت اختیار Call<input id="callPremium" type="number" value="4500"></label><label>قیمت اعمال Put<input id="putStrike" type="number" value="100000"></label><label>قیمت اختیار Put<input id="putPremium" type="number" value="4200"></label><label>ضریب قرارداد<input id="pairMultiplier" type="number" value="1"></label><button id="calcPair" class="btn primary">محاسبه سناریوها</button></div>
+  <div id="pairSummary" class="metrics compact"></div>
+  <article class="panel"><div class="panel-head"><h2>نتیجه در قیمت‌های مختلف سررسید</h2><span class="muted">سود/زیان نظری، پیش از هزینه‌ها</span></div><div class="table-wrap"><table><thead><tr><th>قیمت دارایی در سررسید</th><th>ارزش Call</th><th>ارزش Put</th><th>هزینه اولیه</th><th>سود/زیان خالص</th></tr></thead><tbody id="pairRows"></tbody></table></div></article>
+</section>
+
+<section class="page" id="page-expiry">
+  <div class="page-head"><div><span class="eyebrow">تمرکز سررسید</span><h1>آزمایشگاه سررسید</h1><p>بررسی ساختار قراردادها در روز سررسید و روزهای نزدیک به آن.</p></div></div>
+  <div class="panel filters"><label>نمایش قراردادها<select id="expiryLabFilter"><option value="0">فقط سررسید امروز</option><option value="1">امروز و یک روز آینده</option><option value="3" selected>تا ۳ روز آینده</option><option value="7">تا ۷ روز آینده</option></select></label><label>حداقل حجم<input id="minVolume" type="number" value="0"></label></div>
+  <div id="expiryCards" class="grid three"></div>
+  <article class="panel"><h2>چک‌لیست ریسک داده در سررسید</h2><ul class="checklist"><li>تاریخ سررسید و آخرین روز معاملاتی از منبع رسمی کنترل شود.</li><li>اندازه قرارداد و ضریب اعمال از مشخصات همان نماد استخراج شود.</li><li>قیمت پایانی با بهترین مظنه خرید و فروش اشتباه گرفته نشود.</li><li>حجم و ارزش معاملات همراه با فاصله مظنه بررسی شود.</li><li>تعدیلات، توقف نماد و اطلاعیه‌های ناظر کنترل شود.</li></ul></article>
+</section>
+
+<section class="page" id="page-backtest">
+  <div class="page-head"><div><span class="eyebrow">اعتبارسنجی</span><h1>آزمون و کنترل کیفیت</h1><p>چارچوب آماده برای ارزیابی داده و جلوگیری از نتیجه‌گیری گمراه‌کننده.</p></div></div>
+  <div class="notice warning"><b>آزمون تاریخی واقعی در این نسخه اجرا نمی‌شود.</b><span>برای بک‌تست معتبر، داده تاریخی زمان‌مند شامل مظنه‌های خرید/فروش، قیمت پایه، حجم، سررسید و هزینه‌ها لازم است. داده نمونه برای محاسبه نرخ برد کافی نیست.</span></div>
+  <div class="grid two"><article class="panel"><h2>آزمون‌های انجام‌شده در مرورگر</h2><div id="selfTests" class="simple-list"></div></article><article class="panel"><h2>حداقل داده لازم برای بک‌تست</h2><ul class="checklist"><li>تاریخ و ساعت هر مشاهده</li><li>Bid و Ask واقعی، نه فقط آخرین معامله</li><li>قیمت دارایی پایه در همان لحظه</li><li>قیمت اعمال، نوع و تاریخ سررسید</li><li>حجم، ارزش معاملات و اندازه قرارداد</li><li>کارمزد و قواعد تسویه</li></ul></article></div>
+</section>
+
+<section class="page" id="page-data">
+  <div class="page-head"><div><span class="eyebrow">ورودی و خروجی</span><h1>مدیریت داده</h1><p>ورود CSV، بررسی ستون‌ها و دریافت الگوی استاندارد.</p></div></div>
+  <article class="panel"><h2>بارگذاری فایل CSV</h2><p class="muted">فایل باید UTF-8 باشد. جداکننده و نام ستون‌ها در الگوی نمونه مشخص شده‌اند.</p><div class="upload-box"><input id="csvFile" type="file" accept=".csv,text/csv"><button id="loadSample" class="btn">بازگردانی داده نمونه</button><button id="downloadTemplate" class="btn primary">دانلود الگوی CSV</button></div><div id="uploadMessage" class="muted"></div></article>
+  <article class="panel"><h2>ستون‌های پشتیبانی‌شده</h2><div class="table-wrap"><table><thead><tr><th>ستون</th><th>شرح</th><th>ضروری</th></tr></thead><tbody>
+  <tr><td>symbol</td><td>نماد قرارداد</td><td>بله</td></tr><tr><td>type</td><td>call یا put</td><td>بله</td></tr><tr><td>underlying</td><td>دارایی پایه</td><td>بله</td></tr><tr><td>spot</td><td>قیمت دارایی پایه</td><td>بله</td></tr><tr><td>strike</td><td>قیمت اعمال</td><td>بله</td></tr><tr><td>premium</td><td>قیمت اختیار</td><td>بله</td></tr><tr><td>expiry</td><td>تاریخ سررسید با قالب YYYY-MM-DD</td><td>بله</td></tr><tr><td>volume</td><td>حجم معاملات</td><td>خیر</td></tr><tr><td>bid / ask</td><td>بهترین مظنه خرید و فروش</td><td>خیر</td></tr><tr><td>iv</td><td>نوسان ضمنی درصدی</td><td>خیر</td></tr><tr><td>multiplier</td><td>ضریب قرارداد</td><td>خیر</td></tr></tbody></table></div></article>
+  <article class="panel"><h2>وضعیت اتصال زنده</h2><p>در این بسته هیچ API زنده یا کلید دسترسی تعبیه نشده است. برای اتصال واقعی باید ارائه‌دهنده داده مجاز، مستندات API، روش احراز هویت و محدودیت نرخ درخواست مشخص باشد. از قرار دادن رمز یا کلید خصوصی در فایل سمت مرورگر خودداری کنید.</p></article>
+</section>
+<footer>آپشن‌پژوه · نسخه 1.0.0 · ابزار پژوهشی آفلاین · بدون توصیه سرمایه‌گذاری</footer>
+</main></div>
+<script src="assets/app.js"></script>
+</body></html>
